@@ -10,9 +10,13 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 60
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+            - name: Check the workflows
+              # no trigger that runs code from outside, every action pinned
+              # to a commit (.github/check-workflows.sh)
+              run: bash .github/check-workflows.sh
             - name: Build & Deploy Worker
-              uses: cloudflare/wrangler-action@v3
+              uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
               with:
                   apiToken: ${{ secrets.CF_API_TOKEN }}
                   accountId: ${{ secrets.CF_ACCOUNT_ID }}
