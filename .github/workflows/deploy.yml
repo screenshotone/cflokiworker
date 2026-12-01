@@ -18,6 +18,8 @@ jobs:
             - name: Build & Deploy Worker
               uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
               with:
+                  # the version of package.json; the action would install its own default
+                  wranglerVersion: "4.163.0"
                   apiToken: ${{ secrets.CF_API_TOKEN }}
                   accountId: ${{ secrets.CF_ACCOUNT_ID }}
                   # The worker's only variable, LOKI_PUSH_URL (with the Loki
